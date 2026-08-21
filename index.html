@@ -215,10 +215,10 @@
 </head>
 <body>
 
-    <!-- Background Audio -->
-    <audio id="bg-music" loop preload="auto">
-        <source src="song.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Background Video / Audio Player (Using song.mp4) -->
+    <video id="bg-music" loop preload="auto" style="display:none;">
+        <source src="song.mp4" type="video/mp4">
+    </video>
 
     <div class="phone-frame">
         
@@ -245,7 +245,7 @@
             <button class="btn" id="cake-next" style="display:none;" onclick="nextSlide(3, event)">View Memories →</button>
         </div>
 
-        <!-- Slide 3: Photos Grid (Matched with image1.jpg to image6.jpg) -->
+        <!-- Slide 3: Photos Grid -->
         <div id="slide-3" class="screen">
             <h2>Yogii pinni ❤️ Memories 📸</h2>
             <div class="photo-grid">
@@ -350,7 +350,7 @@
                 music.play().then(() => {
                     btn.innerText = "Pause ⏸️";
                 }).catch((err) => {
-                    alert("Song play avvadamledu. Audio file name 'song.mp3' e folder lo undoo ledo check cheyandi!");
+                    alert("Song play avvadamledu. File name 'song.mp4' ani correct ga undho ledo chudandi!");
                 });
             } else {
                 music.pause();
