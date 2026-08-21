@@ -215,10 +215,10 @@
 </head>
 <body>
 
-    <!-- Background Video / Audio Player (Using song.mp4) -->
-    <video id="bg-music" loop preload="auto" style="display:none;">
-        <source src="song.mp4" type="video/mp4">
-    </video>
+    <!-- Background Audio Player -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
 
     <div class="phone-frame">
         
@@ -350,7 +350,7 @@
                 music.play().then(() => {
                     btn.innerText = "Pause ⏸️";
                 }).catch((err) => {
-                    alert("Song play avvadamledu. File name 'song.mp4' ani correct ga undho ledo chudandi!");
+                    console.log("Audio play error:", err);
                 });
             } else {
                 music.pause();
