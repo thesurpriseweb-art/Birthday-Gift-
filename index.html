@@ -216,7 +216,9 @@
 <body>
 
     <!-- Background Audio Player -->
-    <audio id="bg-music" preload="auto" src="song.mp3"></audio>
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
 
     <div class="phone-frame">
         
@@ -288,15 +290,6 @@
     </div>
 
     <script>
-        const music = document.getElementById('bg-music');
-        
-        // Unlock audio context on first user interaction anywhere on screen
-        document.body.addEventListener('click', function() {
-            if (music.paused && music.currentTime === 0) {
-                music.load();
-            }
-        }, { once: true });
-
         function spawnFloatingEmojis(e) {
             const emojis = ['🎉', '🎂', '💖', '✨', '🎈', '❤️'];
             const clickX = e.clientX || window.innerWidth / 2;
@@ -350,12 +343,15 @@
         }
 
         function toggleMusic() {
+            var music = document.getElementById('bg-music');
             var btn = document.getElementById('play-btn');
+            
             if (music.paused) {
                 music.play().then(() => {
                     btn.innerText = "Pause ⏸️";
-                }).catch((err) => {
-                    alert("Song play avvadamledu. Audio file 'song.mp3' format check cheyandi!");
+                }).catch((error) => {
+                    console.log("Play prevented:", error);
+                    btn.innerText = "Tap Again 🎵";
                 });
             } else {
                 music.pause();
